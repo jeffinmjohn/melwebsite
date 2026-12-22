@@ -1,0 +1,1215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#fcf9f3" />
+  <title>Melvin &amp; Lisa — 10th Wedding Anniversary</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --ivory: #fcf9f3;
+      --cream: #f4ece0;
+      --card: rgba(255, 255, 255, 0.9);
+      --gold: #b68d40;
+      --gold-soft: #d9be83;
+      --gold-light: #ebdcc0;
+      --gold-dark: #7d5c1e;
+      --ink: #241e18;
+      --muted: #6a5f53;
+      --rose: #bf5f6e;
+      --shadow-sm: 0 8px 24px rgba(36, 30, 24, 0.05);
+      --shadow-lg: 0 24px 60px rgba(36, 30, 24, 0.11);
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background:
+        radial-gradient(ellipse 80% 50% at 10% 0%, rgba(217, 190, 131, 0.25), transparent 60%),
+        radial-gradient(ellipse 70% 50% at 90% 100%, rgba(217, 190, 131, 0.22), transparent 55%),
+        var(--ivory);
+      color: var(--ink);
+      line-height: 1.65;
+      overflow-x: hidden;
+      min-height: 100dvh;
+    }
+
+    /* Ambient canvas */
+    #particles {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* Scroll progress bar */
+    .progress-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      width: 0%;
+      background: linear-gradient(90deg, var(--gold-soft), var(--gold), var(--gold-dark));
+      z-index: 100;
+      transition: width 0.08s linear;
+    }
+
+    /* Envelope Opening Overlay */
+    .intro-overlay {
+      position: fixed;
+      inset: 0;
+      background: radial-gradient(circle at center, #fdfaf4 0%, #f1e5cf 100%);
+      z-index: 2000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      transition: opacity 0.75s ease, visibility 0.75s ease;
+    }
+
+    .intro-overlay.hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .envelope-card {
+      text-align: center;
+      max-width: 390px;
+      width: 100%;
+      background: rgba(255, 255, 255, 0.84);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--gold-light);
+      border-radius: 28px;
+      padding: 42px 26px;
+      box-shadow: var(--shadow-lg);
+      animation: floatCard 4s ease-in-out infinite;
+    }
+
+    @keyframes floatCard {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-6px); }
+    }
+
+    .monogram {
+      width: 76px;
+      height: 76px;
+      margin: 0 auto 18px;
+      border-radius: 50%;
+      border: 1.5px solid var(--gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.65rem;
+      font-weight: 600;
+      color: var(--gold-dark);
+      background: linear-gradient(145deg, #fffdf9, #f4e8d0);
+      box-shadow: 0 8px 20px rgba(125, 92, 30, 0.14);
+    }
+
+    .intro-kicker {
+      font-size: 0.7rem;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--gold-dark);
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+
+    .intro-title {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(2.1rem, 8vw, 2.6rem);
+      font-weight: 600;
+      line-height: 1.1;
+      color: var(--ink);
+      margin-bottom: 10px;
+    }
+
+    .intro-sub {
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin-bottom: 26px;
+    }
+
+    .open-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 48px;
+      background: linear-gradient(135deg, #c79e4e, #8d6822);
+      color: #fff;
+      border: none;
+      padding: 13px 30px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      box-shadow: 0 12px 28px rgba(141, 104, 34, 0.32);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      touch-action: manipulation;
+    }
+
+    .open-btn:active {
+      transform: scale(0.97);
+    }
+
+    /* Main Container */
+    .container {
+      position: relative;
+      z-index: 1;
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 0 16px calc(98px + var(--safe-bottom));
+    }
+
+    /* Scroll Reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1), transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Hero */
+    .hero {
+      text-align: center;
+      padding: 46px 6px 36px;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      font-size: 0.69rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gold-dark);
+      font-weight: 600;
+      padding: 6px 16px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.82);
+      border: 1px solid var(--gold-light);
+      margin-bottom: 18px;
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+
+    .hero-title {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(2.45rem, 9.2vw, 4.1rem);
+      font-weight: 600;
+      line-height: 1.05;
+      color: var(--ink);
+      margin-bottom: 10px;
+      letter-spacing: -0.01em;
+    }
+
+    .hero-subtitle {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(1.25rem, 4.6vw, 1.85rem);
+      font-style: italic;
+      color: var(--gold-dark);
+      margin-bottom: 30px;
+    }
+
+    /* Arched Portrait */
+    .portrait-wrap {
+      position: relative;
+      max-width: 320px;
+      width: 100%;
+      margin: 0 auto 30px;
+      padding: 11px;
+      border-radius: 170px 170px 28px 28px;
+      background: linear-gradient(145deg, #fffdf9, #eeddb9);
+      border: 1px solid var(--gold-soft);
+      box-shadow: var(--shadow-lg);
+      cursor: pointer;
+      transition: transform 0.35s ease;
+    }
+
+    .portrait-wrap:active {
+      transform: scale(0.985);
+    }
+
+    .portrait-inner {
+      border-radius: 158px 158px 18px 18px;
+      overflow: hidden;
+      border: 1px solid rgba(182, 141, 64, 0.4);
+      aspect-ratio: 4 / 4.5;
+      background: var(--cream);
+    }
+
+    .portrait-inner img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 12%;
+      display: block;
+    }
+
+    /* Verse Card */
+    .verse-card {
+      background: var(--card);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid var(--gold-light);
+      border-radius: 22px;
+      padding: 24px 20px 20px;
+      margin: 0 auto 26px;
+      max-width: 560px;
+      box-shadow: var(--shadow-sm);
+      position: relative;
+    }
+
+    .verse-card::before {
+      content: "“";
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 3.4rem;
+      color: var(--gold-light);
+      position: absolute;
+      top: -15px;
+      left: 16px;
+      line-height: 1;
+    }
+
+    .verse-text {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(1.18rem, 4vw, 1.35rem);
+      font-style: italic;
+      line-height: 1.54;
+      color: var(--ink);
+      margin-bottom: 10px;
+    }
+
+    .verse-ref {
+      font-size: 0.72rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold-dark);
+      font-weight: 600;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary,
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 46px;
+      padding: 12px 24px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 500;
+      cursor: pointer;
+      text-decoration: none;
+      touch-action: manipulation;
+      transition: transform 0.18s ease;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #c79e4e, #8d6822);
+      color: #fff;
+      border: none;
+      box-shadow: 0 10px 22px rgba(141, 104, 34, 0.26);
+    }
+
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.88);
+      color: var(--gold-dark);
+      border: 1px solid var(--gold-soft);
+    }
+
+    .btn-primary:active,
+    .btn-secondary:active {
+      transform: scale(0.97);
+    }
+
+    /* Section Headings */
+    .section {
+      padding: 42px 0 10px;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 24px;
+    }
+
+    .section-kicker {
+      font-size: 0.7rem;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--gold-dark);
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .section-title {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(1.9rem, 6.2vw, 2.45rem);
+      font-weight: 600;
+      color: var(--ink);
+      line-height: 1.12;
+    }
+
+    .divider {
+      width: 60px;
+      height: 1.5px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+      margin: 12px auto 0;
+    }
+
+    /* Milestones (Rolling exact counters) */
+    .milestones {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    .milestone-card {
+      background: var(--card);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: 1px solid var(--gold-light);
+      border-radius: 18px;
+      padding: 18px 8px;
+      text-align: center;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .milestone-num {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(1.65rem, 6vw, 2.3rem);
+      font-weight: 700;
+      color: var(--gold-dark);
+      line-height: 1.05;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.01em;
+    }
+
+    .milestone-label {
+      font-size: 0.64rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--muted);
+      margin-top: 6px;
+      font-weight: 500;
+    }
+
+    /* Editorial Gallery */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    .photo-card {
+      background: #fff;
+      border-radius: 18px;
+      overflow: hidden;
+      border: 1px solid var(--gold-light);
+      box-shadow: var(--shadow-sm);
+      cursor: pointer;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+      touch-action: manipulation;
+    }
+
+    .photo-card:active {
+      transform: scale(0.985);
+    }
+
+    .photo-card.featured {
+      grid-column: span 2;
+    }
+
+    .photo-img-wrap {
+      overflow: hidden;
+      background: var(--cream);
+    }
+
+    .photo-card img {
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      object-fit: cover;
+      object-position: center 18%;
+      display: block;
+    }
+
+    .photo-card.featured img {
+      aspect-ratio: 16 / 10;
+      object-position: center 22%;
+    }
+
+    .photo-card.wedding-crop img {
+      object-position: center 10%;
+    }
+
+    .photo-caption {
+      padding: 10px 10px;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1rem;
+      color: var(--muted);
+      text-align: center;
+      font-style: italic;
+      line-height: 1.25;
+    }
+
+    /* Filter Pills */
+    .filters {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+    }
+
+    .filter-btn {
+      border: 1px solid var(--gold-light);
+      background: rgba(255, 255, 255, 0.88);
+      color: var(--muted);
+      padding: 8px 18px;
+      min-height: 38px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-family: inherit;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      touch-action: manipulation;
+    }
+
+    .filter-btn.active {
+      background: var(--gold);
+      color: #fff;
+      border-color: var(--gold);
+      box-shadow: 0 6px 16px rgba(182, 141, 64, 0.28);
+    }
+
+    /* Wishes */
+    .wishes-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .wish-card {
+      background: var(--card);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: 1px solid var(--gold-light);
+      border-radius: 20px;
+      padding: 20px 18px 14px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .wish-tag {
+      display: inline-block;
+      font-size: 0.64rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--gold-dark);
+      background: var(--cream);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+      font-weight: 600;
+    }
+
+    .wish-text {
+      font-size: 0.94rem;
+      color: var(--ink);
+      white-space: pre-line;
+      margin-bottom: 14px;
+      word-wrap: break-word;
+    }
+
+    .wish-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-top: 1px solid #f0e6d5;
+      padding-top: 10px;
+      gap: 8px;
+    }
+
+    .wish-author {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.15rem;
+      font-weight: 600;
+      color: var(--gold-dark);
+    }
+
+    .heart-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      min-height: 36px;
+      background: var(--cream);
+      border: 1px solid var(--gold-light);
+      color: var(--muted);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-family: inherit;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      touch-action: manipulation;
+    }
+
+    .heart-btn.liked {
+      background: #fdecef;
+      border-color: #e4a3ae;
+      color: var(--rose);
+    }
+
+    /* Closing Blessing */
+    .closing {
+      margin-top: 44px;
+      background: linear-gradient(145deg, #fffdf9, #f1e2c5);
+      border: 1px solid var(--gold-soft);
+      border-radius: 26px;
+      padding: 36px 22px;
+      text-align: center;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .closing-title {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 2rem;
+      font-weight: 600;
+      color: var(--ink);
+      margin-bottom: 10px;
+    }
+
+    .closing-text {
+      font-size: 0.93rem;
+      color: var(--muted);
+      max-width: 480px;
+      margin: 0 auto 18px;
+    }
+
+    .closing-sign {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--gold-dark);
+      letter-spacing: 0.02em;
+    }
+
+    /* Floating Bottom Navigation */
+    .bottom-nav {
+      position: fixed;
+      bottom: calc(14px + var(--safe-bottom));
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(255, 253, 249, 0.92);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--gold-light);
+      border-radius: 999px;
+      padding: 6px 8px;
+      display: flex;
+      gap: 4px;
+      box-shadow: 0 12px 32px rgba(36, 30, 24, 0.14);
+      z-index: 90;
+      white-space: nowrap;
+    }
+
+    .bottom-nav a,
+    .bottom-nav button {
+      text-decoration: none;
+      background: none;
+      border: none;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 500;
+      padding: 8px 13px;
+      border-radius: 999px;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+
+    .bottom-nav a:active,
+    .bottom-nav button:active {
+      background: var(--cream);
+      color: var(--gold-dark);
+    }
+
+    /* Lightbox with Prev / Next & Swipe */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(22, 18, 14, 0.95);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      padding: 18px;
+      z-index: 1500;
+      touch-action: pan-y;
+    }
+
+    .lightbox.open {
+      display: flex;
+    }
+
+    .lightbox img {
+      max-width: 94vw;
+      max-height: 70dvh;
+      border-radius: 14px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+      object-fit: contain;
+    }
+
+    .lightbox-caption {
+      color: #f3e6cc;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.2rem;
+      font-style: italic;
+      margin-top: 12px;
+      text-align: center;
+      padding: 0 12px;
+    }
+
+    .lightbox-controls {
+      margin-top: 14px;
+      display: flex;
+      gap: 14px;
+      align-items: center;
+    }
+
+    .lb-btn {
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(243, 230, 204, 0.35);
+      color: #fdfaf5;
+      padding: 9px 18px;
+      min-height: 40px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+
+    .lightbox-close {
+      position: absolute;
+      top: max(16px, env(safe-area-inset-top));
+      right: 18px;
+      background: rgba(255, 255, 255, 0.14);
+      border: none;
+      color: #fff;
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      font-size: 1.65rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      top: max(18px, env(safe-area-inset-top));
+      left: 50%;
+      transform: translateX(-50%) translateY(-90px);
+      background: var(--ink);
+      color: #fdfaf5;
+      padding: 10px 20px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      z-index: 2500;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.2);
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+      white-space: nowrap;
+    }
+
+    .toast.show {
+      transform: translateX(-50%) translateY(0);
+    }
+
+    @media (hover: hover) {
+      .photo-card:hover {
+        transform: translateY(-4px);
+        box-shadow: var(--shadow-lg);
+      }
+      .photo-card:hover img {
+        transform: scale(1.04);
+      }
+      .photo-card img {
+        transition: transform 0.55s ease;
+      }
+      .btn-primary:hover,
+      .btn-secondary:hover {
+        transform: translateY(-2px);
+      }
+      .bottom-nav a:hover,
+      .bottom-nav button:hover {
+        background: var(--cream);
+        color: var(--gold-dark);
+      }
+    }
+
+    @media (max-width: 360px) {
+      .container { padding: 0 12px calc(94px + var(--safe-bottom)); }
+      .milestones { gap: 6px; }
+      .milestone-card { padding: 14px 4px; }
+      .bottom-nav a, .bottom-nav button { padding: 7px 10px; font-size: 0.72rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="progress-bar" id="progressBar"></div>
+  <canvas id="particles"></canvas>
+
+  <!-- Opening Invitation Overlay -->
+  <div class="intro-overlay" id="introOverlay">
+    <div class="envelope-card">
+      <div class="monogram">M&amp;L</div>
+      <div class="intro-kicker">10th Wedding Anniversary</div>
+      <h2 class="intro-title">Melvin &amp; Lisa</h2>
+      <p class="intro-sub">A keepsake of ten blessed years, cherished memories, and heartfelt prayers.</p>
+      <button class="open-btn" onclick="openInvitation()">Open Celebration ✨</button>
+    </div>
+  </div>
+
+  <div class="toast" id="toast">Happy 10th Anniversary Melvin &amp; Lisa! ✨</div>
+
+  <main class="container" id="top">
+    <!-- Hero Section -->
+    <section class="hero reveal">
+      <div class="eyebrow">Celebrating 10 Blessed Years</div>
+      <h1 class="hero-title">Happy 10th Anniversary<br />Melvin &amp; Lisa</h1>
+      <div class="hero-subtitle">A Decade of Love, Faith &amp; Grace</div>
+
+      <div class="portrait-wrap" onclick="openLightboxByIndex(0)">
+        <div class="portrait-inner">
+          <img src="image_b07205.jpg" alt="Melvin and Lisa on their wedding day" />
+        </div>
+      </div>
+
+      <div class="verse-card">
+        <p class="verse-text">Love is patient, love is kind. It does not envy, it does not boast, it is not proud… It always protects, always trusts, always hopes, always perseveres. Love never fails.</p>
+        <div class="verse-ref">1 Corinthians 13:4, 7–8</div>
+      </div>
+
+      <div class="hero-actions">
+        <a href="#memories" class="btn-primary">Explore Memories ↓</a>
+        <button class="btn-secondary" onclick="triggerConfetti()">Celebrate 🎉</button>
+      </div>
+    </section>
+
+    <!-- Milestones -->
+    <section class="section reveal" id="milestones">
+      <div class="milestones">
+        <div class="milestone-card">
+          <div class="milestone-num" id="countYears">0</div>
+          <div class="milestone-label">Years Together</div>
+        </div>
+        <div class="milestone-card">
+          <div class="milestone-num" id="countMonths">0</div>
+          <div class="milestone-label">Blessed Months</div>
+        </div>
+        <div class="milestone-card">
+          <div class="milestone-num" id="countDays">0</div>
+          <div class="milestone-label">Days of Grace</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Gallery -->
+    <section class="section reveal" id="memories">
+      <div class="section-header">
+        <div class="section-kicker">Cherished Moments</div>
+        <h2 class="section-title">A Decade in Frames</h2>
+        <div class="divider"></div>
+      </div>
+
+      <div class="gallery-grid" id="galleryGrid"></div>
+    </section>
+
+    <!-- Wishes Section -->
+    <section class="section reveal" id="wishes">
+      <div class="section-header">
+        <div class="section-kicker">Heartfelt Messages</div>
+        <h2 class="section-title">Wishes &amp; Prayers</h2>
+        <div class="divider"></div>
+      </div>
+
+      <div class="filters">
+        <button class="filter-btn active" onclick="filterWishes('all', this)">All (9)</button>
+        <button class="filter-btn" onclick="filterWishes('prayer', this)">Prayers</button>
+        <button class="filter-btn" onclick="filterWishes('wish', this)">Wishes</button>
+      </div>
+
+      <div class="wishes-list" id="wishesList"></div>
+    </section>
+
+    <!-- Closing Blessing -->
+    <footer class="closing reveal">
+      <h3 class="closing-title">Here's to Forever</h3>
+      <p class="closing-text">May the Lord continue to bless your home with laughter, unity, and unfailing grace as you step into the next decade hand in hand.</p>
+      <div class="closing-sign">With love,<br />Trinity Church Youth Connect</div>
+    </footer>
+  </main>
+
+  <!-- Floating Bottom Nav -->
+  <nav class="bottom-nav" aria-label="Quick navigation">
+    <a href="#top">Home</a>
+    <a href="#memories">Photos</a>
+    <a href="#wishes">Wishes</a>
+    <button onclick="triggerConfetti()">Bless ✨</button>
+  </nav>
+
+  <!-- Lightbox Modal -->
+  <div class="lightbox" id="lightbox" onclick="closeLightbox(event)">
+    <button class="lightbox-close" onclick="closeLightbox(event)" aria-label="Close">&times;</button>
+    <img id="lightboxImg" src="" alt="Enlarged memory" />
+    <div class="lightbox-caption" id="lightboxCaption"></div>
+    <div class="lightbox-controls">
+      <button class="lb-btn" onclick="navigateLightbox(-1, event)">← Prev</button>
+      <span id="lbCounter" style="color:#e5d2a7; font-size:0.82rem;"></span>
+      <button class="lb-btn" onclick="navigateLightbox(1, event)">Next →</button>
+    </div>
+  </div>
+
+  <script>
+    const photos = [
+      { src: "image_b07205.jpg", caption: "Where forever began — Wedding Day", cls: "featured wedding-crop", alt: "Melvin and Lisa on their wedding day" },
+      { src: "image_b0721c.jpg", caption: "Early smiles & timeless love", cls: "", alt: "Melvin and Lisa smiling close together" },
+      { src: "image_b07585.jpg", caption: "Radiant evening celebration", cls: "", alt: "Melvin and Lisa dressed up under warm lights" },
+      { src: "image_b0721e.jpg", caption: "Warm hearts in misty hills", cls: "featured", alt: "Melvin, Lisa, and their son in winter wear" },
+      { src: "image_b0725a.jpg", caption: "Joy in the hills", cls: "", alt: "Melvin, Lisa, and their son laughing outdoors" },
+      { src: "image_b0750b.jpg", caption: "Rooted in fellowship", cls: "", alt: "Melvin, Lisa, and their son outside church" },
+      { src: "image_b07545.jpg", caption: "Forever smiling", cls: "", alt: "Melvin and Lisa laughing together" },
+      { src: "image_b07568.jpg", caption: "Our little blessing", cls: "", alt: "Melvin and Lisa's son smiling outdoors" }
+    ];
+
+    const wishes = [
+      {
+        author: "Pammi",
+        type: "wish",
+        text: "Happy Anniversary, lovely Lisa didi & Melvin bhaiya! ❤️💐\nA beautiful love story, two hearts, one soul, and a lifetime of togetherness. May Jesus always bless your love, fill your life with happiness, and keep you together forever. 💍🤍🙏"
+      },
+      {
+        author: "Sherly Philip",
+        type: "prayer",
+        text: "Dear didi and bhaiya,\nWish you both a very happy and blessed anniversary ✨ May God bless you both immensely and May God continue to use you both for the extension of His kingdom. Continue to be a blessing for everyone around❤️"
+      },
+      {
+        author: "Grace Abscin",
+        type: "wish",
+        text: "Happy anniversary didi bhaiya"
+      },
+      {
+        author: "Church Family Member",
+        type: "wish",
+        text: "Wish you a happy anniversary lisa & Melvin brother 💐🩷 may god blessed you"
+      },
+      {
+        author: "Church Family Member",
+        type: "wish",
+        text: "Happy marrige Anniversary Lisa nd. Malvin भैया god bless you both"
+      },
+      {
+        author: "Well-Wisher (Prayer)",
+        type: "prayer",
+        text: "🎂Happy Anniversary lovely couple 🎂\n\nHeavenly Father,\nThank You for the gift of marriage and for the beautiful journey You have given to lovely couple. On this special anniversary, we ask You to continue blessing their marriage with Your love, peace, joy, and faithfulness.\nStrengthen their bond each day, help them to walk together in unity, and fill their home with Your presence. Give them wisdom in every decision, good health, abundant grace, and lasting happiness. May their lives always glorify You and be a testimony of Your unfailing love.\nWe pray that You continue to guide, protect, and richly bless them in the years ahead.\nIn the mighty name of Jesus Christ, Amen."
+      },
+      {
+        author: "Church Family Member",
+        type: "wish",
+        text: "Wishing you a very happy anniversary both of you 💖 💐\nJesus Christ bless you abundantly and peaceful lovely healthy life.."
+      },
+      {
+        author: "Ashish Chacko",
+        type: "wish",
+        text: "Happy Anniversary Melvin Bhaiya and Lisa Chechi 🎉💐"
+      },
+      {
+        author: "Church Family Member",
+        type: "wish",
+        text: "Happy Anniversary Dear Didi and Bhaiya 💐💐"
+      }
+    ];
+
+    // Exact figures for 10th Wedding Anniversary (Dec 22, 2016 → Dec 22, 2026)
+    const EXACT_YEARS = 10;
+    const EXACT_MONTHS = 120;
+    const EXACT_DAYS = 3652;
+
+    // Render Gallery
+    const galleryGrid = document.getElementById('galleryGrid');
+    photos.forEach((p, idx) => {
+      const card = document.createElement('div');
+      card.className = `photo-card ${p.cls}`;
+      card.onclick = () => openLightboxByIndex(idx);
+      card.innerHTML = `
+        <div class="photo-img-wrap">
+          <img src="${p.src}" alt="${p.alt}" loading="lazy" />
+        </div>
+        <div class="photo-caption">${p.caption}</div>
+      `;
+      galleryGrid.appendChild(card);
+    });
+
+    // Opening Invitation
+    function openInvitation() {
+      document.getElementById('introOverlay').classList.add('hidden');
+      triggerConfetti();
+      startRollingCounters();
+    }
+
+    // Smooth Rolling Counters to Exact Figures
+    let countersStarted = false;
+    function animateCounter(el, target, duration) {
+      const startTime = performance.now();
+      function step(now) {
+        const elapsed = now - startTime;
+        const progress = Math.min(elapsed / duration, 1);
+        const eased = 1 - Math.pow(1 - progress, 4);
+        const current = Math.round(eased * target);
+        el.textContent = current.toLocaleString();
+        if (progress < 1) {
+          requestAnimationFrame(step);
+        } else {
+          el.textContent = target.toLocaleString();
+        }
+      }
+      requestAnimationFrame(step);
+    }
+
+    function startRollingCounters() {
+      if (countersStarted) return;
+      countersStarted = true;
+      animateCounter(document.getElementById('countYears'), EXACT_YEARS, 1100);
+      animateCounter(document.getElementById('countMonths'), EXACT_MONTHS, 1450);
+      animateCounter(document.getElementById('countDays'), EXACT_DAYS, 1850);
+    }
+
+    // Lightbox with Navigation + Touch Swipe
+    let currentPhotoIdx = 0;
+    function openLightboxByIndex(idx) {
+      currentPhotoIdx = idx;
+      updateLightbox();
+      document.getElementById('lightbox').classList.add('open');
+    }
+
+    function updateLightbox() {
+      const p = photos[currentPhotoIdx];
+      document.getElementById('lightboxImg').src = p.src;
+      document.getElementById('lightboxCaption').textContent = p.caption;
+      document.getElementById('lbCounter').textContent = `${currentPhotoIdx + 1} / ${photos.length}`;
+    }
+
+    function navigateLightbox(dir, e) {
+      if (e) e.stopPropagation();
+      currentPhotoIdx = (currentPhotoIdx + dir + photos.length) % photos.length;
+      updateLightbox();
+    }
+
+    function closeLightbox(e) {
+      if (e.target.id === 'lightbox' || e.target.classList.contains('lightbox-close')) {
+        document.getElementById('lightbox').classList.remove('open');
+      }
+    }
+
+    // Touch swipe in lightbox
+    let touchStartX = 0;
+    const lbEl = document.getElementById('lightbox');
+    lbEl.addEventListener('touchstart', (e) => {
+      touchStartX = e.changedTouches[0].screenX;
+    }, { passive: true });
+    lbEl.addEventListener('touchend', (e) => {
+      const dx = e.changedTouches[0].screenX - touchStartX;
+      if (Math.abs(dx) > 45) {
+        navigateLightbox(dx < 0 ? 1 : -1);
+      }
+    }, { passive: true });
+
+    document.addEventListener('keydown', (e) => {
+      if (!lbEl.classList.contains('open')) return;
+      if (e.key === 'ArrowRight') navigateLightbox(1);
+      if (e.key === 'ArrowLeft') navigateLightbox(-1);
+      if (e.key === 'Escape') lbEl.classList.remove('open');
+    });
+
+    // Wishes + Likes
+    const listEl = document.getElementById('wishesList');
+    let likedSet = new Set();
+
+    function renderWishes(filter = 'all') {
+      listEl.innerHTML = '';
+      wishes.forEach((w, idx) => {
+        if (filter !== 'all' && w.type !== filter) return;
+        const card = document.createElement('div');
+        card.className = 'wish-card';
+        const isLiked = likedSet.has(idx);
+        card.innerHTML = `
+          <span class="wish-tag">${w.type === 'prayer' ? 'Prayer Blessing' : 'Anniversary Wish'}</span>
+          <p class="wish-text">${w.text}</p>
+          <div class="wish-footer">
+            <span class="wish-author">— ${w.author}</span>
+            <button class="heart-btn ${isLiked ? 'liked' : ''}" onclick="toggleLike(${idx}, this)">
+              <span>${isLiked ? '♥' : '♡'}</span>
+              <span>${isLiked ? 'Blessed' : 'Bless'}</span>
+            </button>
+          </div>
+        `;
+        listEl.appendChild(card);
+      });
+    }
+
+    function filterWishes(type, btn) {
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      renderWishes(type);
+    }
+
+    function toggleLike(idx, btn) {
+      if (likedSet.has(idx)) {
+        likedSet.delete(idx);
+        btn.classList.remove('liked');
+        btn.innerHTML = '<span>♡</span><span>Bless</span>';
+      } else {
+        likedSet.add(idx);
+        btn.classList.add('liked');
+        btn.innerHTML = '<span>♥</span><span>Blessed</span>';
+      }
+    }
+    renderWishes();
+
+    // Scroll Progress & Reveal
+    window.addEventListener('scroll', () => {
+      const scrolled = window.scrollY;
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      document.getElementById('progressBar').style.width = max > 0 ? `${(scrolled / max) * 100}%` : '0%';
+    }, { passive: true });
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          if (entry.target.id === 'milestones' && !document.getElementById('introOverlay').classList.contains('hidden') === false) {
+            startRollingCounters();
+          }
+        }
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    // Ambient Gold Dust + Confetti Burst
+    const canvas = document.getElementById('particles');
+    const ctx = canvas.getContext('2d');
+    let dust = [];
+    let confetti = [];
+
+    function resize() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resize);
+    resize();
+
+    for (let i = 0; i < 28; i++) {
+      dust.push({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        r: Math.random() * 2 + 0.7,
+        speed: Math.random() * 0.3 + 0.12,
+        opacity: Math.random() * 0.36 + 0.12
+      });
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), 2200);
+    }
+
+    function triggerConfetti() {
+      const colors = ['#c79e4e', '#e5d2a7', '#d88c9a', '#f4ece0', '#8d6822'];
+      for (let i = 0; i < 58; i++) {
+        confetti.push({
+          x: canvas.width / 2,
+          y: canvas.height * 0.35,
+          vx: (Math.random() - 0.5) * 9,
+          vy: (Math.random() - 0.85) * 10,
+          size: Math.random() * 6 + 4,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          rot: Math.random() * Math.PI,
+          vrot: (Math.random() - 0.5) * 0.25,
+          life: 1
+        });
+      }
+      showToast('Happy 10th Anniversary Melvin & Lisa! ✨');
+    }
+
+    function animate() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      dust.forEach(p => {
+        p.y -= p.speed;
+        if (p.y < -10) {
+          p.y = canvas.height + 10;
+          p.x = Math.random() * canvas.width;
+        }
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(182, 141, 64, ${p.opacity})`;
+        ctx.fill();
+      });
+
+      confetti.forEach((c, i) => {
+        c.x += c.vx;
+        c.y += c.vy;
+        c.vy += 0.22;
+        c.rot += c.vrot;
+        c.life -= 0.013;
+        ctx.save();
+        ctx.translate(c.x, c.y);
+        ctx.rotate(c.rot);
+        ctx.globalAlpha = Math.max(c.life, 0);
+        ctx.fillStyle = c.color;
+        ctx.fillRect(-c.size / 2, -c.size / 2, c.size, c.size * 0.6);
+        ctx.restore();
+        if (c.life <= 0) confetti.splice(i, 1);
+      });
+
+      requestAnimationFrame(animate);
+    }
+    animate();
+  </script>
+</body>
+</html>
